@@ -1,0 +1,42 @@
+﻿@model IEnumerable<Microsoft.AspNetCore.Identity.IdentityUser>
+
+@{
+    ViewData["Title"] = "Manage Users";
+}
+
+<h2 class="mb-4">User Management</h2>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Email</th>
+            <th>User Name</th>
+            <th>Email Confirmed</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            foreach (var user in Model)
+            {
+                <tr>
+                    <td>@user.Email</td>
+                    <td>@user.UserName</td>
+                    <td>@(user.EmailConfirmed ? "Yes" : "No")</td>
+                    <td>
+                        <!-- You can implement role editing, disabling, or delete if needed -->
+                        <a href="#" class="btn btn-sm btn-secondary disabled">Edit</a>
+                        <a href="#" class="btn btn-sm btn-danger disabled">Delete</a>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="4" class="text-center">No users found.</td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,13 @@
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.log
+*.tmp
+*.db
+*.sqlite
+*.mdf
+*.ldf
+*.vscode/
+.env
